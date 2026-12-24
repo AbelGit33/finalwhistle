@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FinalWhistle — Play-Money Sportsbook Demo</title>
+  <meta name="description" content="FinalWhistle is a free, play-money sportsbook demo: fictional fixtures, simulated live odds, a working bet slip with singles and accumulators, and zero real gambling.">
+  <meta name="theme-color" content="#070b16">
+  <meta name="author" content="AbelGit33">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="FinalWhistle — Play-Money Sportsbook Demo">
+  <meta property="og:description" content="Browse fictional fixtures, build a bet slip and watch the maths work in real time — with demo credits only, never real money.">
+  <meta name="twitter:card" content="summary">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- SVG icon sprite (original artwork) -->
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" style="position:absolute;width:0;height:0;overflow:hidden">
+    <defs>
+      <linearGradient id="bm-bg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1b2c55"/>
+        <stop offset="1" stop-color="#0a1124"/>
+      </linearGradient>
+      <linearGradient id="bm-flag" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e6ff7d"/>
+        <stop offset="1" stop-color="#b8f000"/>
+      </linearGradient>
+    </defs>
+    <symbol id="i-logo" viewBox="0 0 40 40">
+      <rect width="40" height="40" rx="11" fill="url(#bm-bg)"/>
+      <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.25" fill="none" stroke="rgba(160,185,255,.28)" stroke-width="1.5"/>
+      <path d="M13 29V11" stroke="#f2f6ff" stroke-width="3" stroke-linecap="round"/>
+      <path d="M14.5 12.5L29 16.5L14.5 21z" fill="url(#bm-flag)"/>
+      <circle cx="26" cy="27" r="4.2" fill="#48d8ff"/>
+      <path d="M23.2 27h5.6M26 24.2c1.4 1.8 1.4 3.8 0 5.6M26 24.2c-1.4 1.8-1.4 3.8 0 5.6" stroke="#062031" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-football" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 7.2l4.2 3-1.6 4.6H9.4L7.8 10.2z"/>
+      <path d="M12 3v4.2M4.7 9.4l3.1.8M19.3 9.4l-3.1.8M8.2 19.2l1.2-4.4M15.8 19.2l-1.2-4.4"/>
+    </symbol>
+    <symbol id="i-basketball" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M3 12h18M12 3v18"/>
+      <path d="M5.6 5.6c3.2 3.2 3.2 9.6 0 12.8M18.4 5.6c-3.2 3.2-3.2 9.6 0 12.8"/>
+    </symbol>
+    <symbol id="i-tennis" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M5.4 5.6c3.3 2.7 3.3 10.1 0 12.8M18.6 5.6c-3.3 2.7-3.3 10.1 0 12.8"/>
+    </symbol>
+    <symbol id="i-hockey" viewBox="0 0 24 24">
+      <path d="M5 4l8.3 13.2a2.6 2.6 0 003.5.9L21 15.6"/>
+      <path d="M19 4l-8.3 13.2a2.6 2.6 0 01-3.5.9L3 15.6"/>
+      <circle cx="12" cy="20" r="1.3"/>
+    </symbol>
+    <symbol id="i-esports" viewBox="0 0 24 24">
+      <path d="M7.5 7.5h9a4.5 4.5 0 014.4 5.4l-.7 3.8a2.6 2.6 0 01-4.6 1.2L14 16h-4l-1.6 1.9a2.6 2.6 0 01-4.6-1.2l-.7-3.8a4.5 4.5 0 014.4-5.4z"/>
+      <path d="M8 11v3M6.5 12.5h3M15.5 11.5h.01M17.5 13.5h.01"/>
+    </symbol>
+    <symbol id="i-volleyball" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 3c-2.2 3.9-2.2 8.9 0 13M12 3c4.2 1.8 6.7 5.9 7 10.5M4.4 14.4c3.6-2.4 8.3-2.2 11.9.7"/>
+    </symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9" fill="currentColor" fill-opacity=".2" stroke="none"/>
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 6.8l1.5 3.7 3.7 1.5-3.7 1.5L12 17.2l-1.5-3.7L6.8 12l3.7-1.5z" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="i-ticket" viewBox="0 0 24 24">
+      <path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v1.6a2.4 2.4 0 000 4.8V16a2 2 0 01-2 2H6a2 2 0 01-2-2v-1.6a2.4 2.4 0 000-4.8z"/>
+      <path d="M14 6v2M14 11v2M14 16v2"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5L5 13.5h5.5L10 21.5l8-11h-5.5z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 2.8v5.4c0 4.3-2.9 7.7-7 9.3-4.1-1.6-7-5-7-9.3V5.8z"/><path d="M9 12l2.2 2.2L15.2 10"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2.3 6.3M20 5v6h-6"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3l1.9 5.1L18 10l-5.1 1.9L11 17l-1.9-5.1L4 10l5.1-1.9z"/><path d="M18.5 15l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+  </svg>
+
+  <div class="notice-bar" role="note">
+    <b>Demo only</b> · play-money credits · no real bets, no accounts, no payouts · 18+
+  </div>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="FinalWhistle demo — back to top">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-logo"></use></svg>
+        <span class="brand-name">Final<span>Whistle</span></span>
+        <span class="brand-demo">Demo</span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary navigation">
+        <a class="nav-link" href="#sports">Sports</a>
+        <a class="nav-link" href="#my-bets">My bets</a>
+        <a class="nav-link" href="#promotions">Promotions</a>
+        <a class="nav-link" href="#how-it-works">How it works</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="balance-chip" id="balanceChip" title="Your demo balance">
+          <svg class="icon" aria-hidden="true"><use href="#i-coin"></use></svg>
+          <span class="balance-label">Demo balance</span>
+          <span id="headerBalance">1,000</span>
+          <span class="balance-unit">cr</span>
+        </div>
+        <a class="btn btn-lime btn-sm" href="#sports">Place a demo bet</a>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mainNav">
+          <svg class="icon" aria-hidden="true"><use href="#i-menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="hero-eyebrow"><span class="pulse-dot"></span> Play-money sportsbook demo</span>
+          <h1 class="hero-title" id="heroTitle">Every match has a story.<br><span class="grad-text">Make your call.</span></h1>
+          <p class="hero-lead">FinalWhistle is a browser-only sportsbook playground: browse <strong>fictional fixtures</strong>, build a bet slip, and watch the maths work in real time — with <strong>demo credits only</strong>, never real money.</p>
+          <div class="hero-cta">
+            <a class="btn btn-lime btn-lg" href="#sports">Browse the odds</a>
+            <a class="btn btn-ghost btn-lg" href="#how-it-works">See how it works</a>
+          </div>
+          <dl class="hero-stats">
+            <div class="hero-stat"><dt class="sr-only">Fictional fixtures</dt><dd><strong id="statFixtures">18</strong><span>fictional fixtures</span></dd></div>
+            <div class="hero-stat"><dt class="sr-only">Sports</dt><dd><strong id="statSports">6</strong><span>sports to explore</span></dd></div>
+            <div class="hero-stat"><dt class="sr-only">Starter credits</dt><dd><strong>1,000</strong><span>starter credits</span></dd></div>
+            <div class="hero-stat"><dt class="sr-only">Real-money bets</dt><dd><strong>0</strong><span>real-money bets</span></dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+          <svg class="pitch-art" viewBox="0 0 560 500" fill="none" preserveAspectRatio="xMidYMid slice">
+            <g stroke="rgba(190,210,255,.2)" stroke-width="1.2">
+              <rect x="60" y="40" width="460" height="420" rx="28"/>
+              <line x1="60" y1="250" x2="520" y2="250"/>
+              <circle cx="290" cy="250" r="62"/>
+              <circle cx="290" cy="250" r="4" fill="rgba(190,210,255,.35)" stroke="none"/>
+              <rect x="180" y="40" width="220" height="70"/>
+              <rect x="180" y="390" width="220" height="70"/>
+              <path d="M100 70c0 34 28 62 62 62M460 430c0-34-28-62-62-62"/>
+            </g>
+          </svg>
+
+          <div class="hero-chip">
+            <svg class="icon"><use href="#i-shield"></use></svg> 100% play money
+          </div>
+
+          <div class="hero-card hero-card--match">
+            <div class="hc-top">
+              <span class="live-pill"><span class="pulse-dot"></span> LIVE <span id="heroClock">63'</span></span>
+              <span class="hc-league">Northbridge Premier League</span>
+            </div>
+            <div class="hc-team">
+              <span class="hc-badge" style="--tc:#38bdf8">HCF</span>
+              <span class="hc-name">Harbour City FC</span>
+              <span class="hc-score" id="heroHome">2</span>
+            </div>
+            <div class="hc-team">
+              <span class="hc-badge" style="--tc:#fb7185">IVU</span>
+              <span class="hc-name">Ironvale United</span>
+              <span class="hc-score" id="heroAway">1</span>
+            </div>
+            <div class="hc-odds">
+              <span class="hc-odd">1 <b>2.15</b></span>
+              <span class="hc-odd">X <b>3.40</b></span>
+              <span class="hc-odd">2 <b>3.10</b></span>
+            </div>
+          </div>
+
+          <div class="hero-card hero-card--slip">
+            <div class="hc-slip-head">
+              <span class="hc-slip-title"><svg class="icon"><use href="#i-ticket"></use></svg> Accumulator</span>
+              <span class="hc-legs">3 legs</span>
+            </div>
+            <div class="hc-leg"><i></i><span>Harbour City FC to win</span><b>2.15</b></div>
+            <div class="hc-leg"><i></i><span>Over 3.5 goals</span><b>2.05</b></div>
+            <div class="hc-leg"><i></i><span>Northgate Nets to win</span><b>1.62</b></div>
+            <div class="hc-total"><span>Potential return<br>on a cr 20 stake</span><b>cr 155.08</b></div>
+            <div class="hc-boost"><svg class="icon"><use href="#i-bolt"></use></svg> +10% acca boost included</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= TICKER ============================= -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+
+    <!-- ============================== BOARD ============================= -->
+    <section class="section" id="sports" aria-labelledby="sportsTitle">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">The odds board</span>
+          <h2 class="section-title" id="sportsTitle">Pick a side. Build a slip.</h2>
+          <p class="section-lead">Fictional fixtures, simulated prices. Tap any odds to add a pick — live games drift and update while you watch.</p>
+        </div>
+
+        <div class="board-layout">
+          <div class="board">
+            <div class="board-toolbar">
+              <div class="toolbar-row">
+                <div class="sport-tabs" id="sportTabs" role="group" aria-label="Filter by sport"></div>
+                <div class="search-box">
+                  <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                  <label class="sr-only" for="searchInput">Search fixtures</label>
+                  <input id="searchInput" type="search" placeholder="Search team or league" autocomplete="off" spellcheck="false">
+                  <button class="search-clear" id="searchClear" type="button" aria-label="Clear search" hidden>
+                    <svg class="icon" style="width:.7rem;height:.7rem" aria-hidden="true"><use href="#i-close"></use></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="toolbar-row">
+                <div class="status-chips" id="statusChips" role="group" aria-label="Filter by match status">
+                  <button class="chip is-active" type="button" data-status="all" aria-pressed="true">All</button>
+                  <button class="chip" type="button" data-status="live" aria-pressed="false">Live</button>
+                  <button class="chip" type="button" data-status="today" aria-pressed="false">Today</button>
+                  <button class="chip" type="button" data-status="upcoming" aria-pressed="false">Upcoming</button>
+                </div>
+                <span class="board-count" id="boardCount" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="match-grid" id="matchGrid"></div>
+
+            <div class="empty-state" id="boardEmpty" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+              <strong class="empty-title">No fixtures found</strong>
+              <p class="empty-text">Nothing matches those filters. Try another sport, status or search term.</p>
+              <button class="btn btn-ghost btn-sm" type="button" id="boardReset">Clear filters</button>
+            </div>
+          </div>
+
+          <!-- Bet slip: sticky rail on desktop, bottom sheet on smaller screens -->
+          <aside class="betslip" id="betslip" aria-label="Bet slip">
+            <div class="slip-head">
+              <div class="slip-title">
+                <svg class="icon" aria-hidden="true"><use href="#i-ticket"></use></svg>
+                Bet slip
+                <span class="count-badge" id="slipCount">0</span>
+              </div>
+              <button class="icon-btn slip-close" id="slipClose" type="button" aria-label="Close bet slip">
+                <svg class="icon" aria-hidden="true"><use href="#i-close"></use></svg>
+              </button>
+            </div>
+
+            <div class="slip-tabs" id="slipModeTabs" role="group" aria-label="Bet type" hidden>
+              <button class="slip-tab" type="button" data-mode="singles" aria-pressed="false">Singles</button>
+              <button class="slip-tab" type="button" data-mode="acca" aria-pressed="true">Accumulator</button>
+            </div>
+
+            <div class="slip-body" id="slipBody">
+              <div class="slip-empty" id="slipEmpty">
+                <div class="slip-empty-icon"><svg class="icon" aria-hidden="true"><use href="#i-ticket"></use></svg></div>
+                <strong>Your slip is empty</strong>
+                <p>Tap any odds on the board to add a pick. Combine two or more for an accumulator.</p>
+                <button class="btn btn-ghost btn-sm" type="button" data-action="surprise">
+                  <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> Surprise me
+                </button>
+              </div>
+              <ul class="slip-legs" id="slipLegs"></ul>
+              <div class="slip-note" id="slipBoostNote" hidden>
+                <svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg>
+                <span id="slipBoostText"></span>
+              </div>
+            </div>
+
+            <div class="slip-footer" id="slipFooter" hidden>
+              <div id="accaStakeField">
+                <label class="field-label" for="accaStake">Stake</label>
+                <div class="stake-box" id="accaStakeBox">
+                  <span class="cur">cr</span>
+                  <input id="accaStake" type="number" inputmode="decimal" min="10" step="any" placeholder="0" autocomplete="off">
+                </div>
+                <div class="quick-stakes" aria-label="Quick stake amounts">
+                  <button class="quick-stake" type="button" data-add="50">+50</button>
+                  <button class="quick-stake" type="button" data-add="100">+100</button>
+                  <button class="quick-stake" type="button" data-add="500">+500</button>
+                  <button class="quick-stake" type="button" data-add="max">Max</button>
+                </div>
+              </div>
+
+              <dl class="slip-summary">
+                <div class="sum-row" id="sumOddsRow" hidden><dt>Combined odds</dt><dd id="sumOdds">—</dd></div>
+                <div class="sum-row"><dt>Total stake</dt><dd id="sumStake">cr 0</dd></div>
+                <div class="sum-row boost-row" id="sumBoostRow" hidden><dt>Acca boost (+10%)</dt><dd id="sumBoost">+ cr 0</dd></div>
+                <div class="sum-row sum-row--total"><dt>Potential return</dt><dd id="sumReturn">cr 0</dd></div>
+              </dl>
+
+              <p class="slip-error" id="slipError" role="alert" hidden></p>
+              <button class="btn btn-lime btn-block slip-place" id="placeBetBtn" type="button">Place bet</button>
+              <button class="btn btn-ghost btn-block btn-sm slip-clear" id="clearSlipBtn" type="button">Clear slip</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================= MY BETS ============================ -->
+    <section class="section" id="my-bets" aria-labelledby="myBetsTitle">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Demo wallet</span>
+          <h2 class="section-title" id="myBetsTitle">My bets</h2>
+          <p class="section-lead">Your play-money balance, every slip you have placed, and simulated results. Everything stays in this browser.</p>
+        </div>
+
+        <div class="wallet-grid">
+          <div class="wallet-card">
+            <span class="wallet-label">Demo balance</span>
+            <div class="wallet-balance"><span id="walletBalance">1,000</span><span class="cur">cr</span></div>
+            <p class="wallet-sub">Play-money credits, stored only in this browser. No purchases, no cash-out.</p>
+            <div class="wallet-actions">
+              <button class="btn btn-ghost btn-sm" type="button" data-action="reset-demo">
+                <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg> Reset demo
+              </button>
+              <a class="btn btn-ghost btn-sm" href="#sports">Back to the board</a>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-tile">
+              <span class="stat-label">Total staked</span>
+              <span class="stat-value" id="statStaked">cr 0</span>
+              <span class="stat-sub">All demo bets</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Total returned</span>
+              <span class="stat-value" id="statReturned">cr 0</span>
+              <span class="stat-sub">Winnings credited</span>
+            </div>
+            <div class="stat-tile">
+              <span class="stat-label">Record</span>
+              <span class="stat-value" id="statRecord">0W · 0L</span>
+              <span class="stat-sub">Settled bets</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bets-panel">
+          <div class="panel-head">
+            <h3 class="panel-title">Bet history</h3>
+            <div class="seg-control" id="betsTabs" role="group" aria-label="Filter bets">
+              <button class="seg-btn is-active" type="button" data-bets-tab="open" aria-pressed="true">Open <span class="seg-count" id="openCount">0</span></button>
+              <button class="seg-btn" type="button" data-bets-tab="settled" aria-pressed="false">Settled <span class="seg-count" id="settledCount">0</span></button>
+            </div>
+          </div>
+          <div class="bets-list" id="betsList" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================ PROMOTIONS ========================== -->
+    <section class="section" id="promotions" aria-labelledby="promosTitle">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Demo perks</span>
+          <h2 class="section-title" id="promosTitle">Built-in extras, zero deposits</h2>
+          <p class="section-lead">No promo codes and no fine print. These three perks are part of the demo and work with play-money credits only.</p>
+        </div>
+
+        <div class="promo-grid">
+          <article class="promo-card">
+            <div class="promo-art" aria-hidden="true">
+              <svg viewBox="0 0 140 84" fill="none">
+                <defs>
+                  <linearGradient id="pg1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#e6ff7d"/><stop offset="1" stop-color="#b8f000"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="42" cy="47" r="22" fill="url(#pg1)"/>
+                <circle cx="42" cy="47" r="14" stroke="#0c1700" stroke-opacity=".45" stroke-width="2"/>
+                <circle cx="74" cy="38" r="22" fill="#c6f53a" stroke="#070b16" stroke-width="3"/>
+                <circle cx="74" cy="38" r="14" stroke="#0c1700" stroke-opacity=".4" stroke-width="2"/>
+                <path d="M98 19l26 14-26 14z" fill="#48d8ff" opacity=".9"/>
+                <circle cx="110" cy="62" r="12" fill="#131e3a" stroke="#48d8ff" stroke-width="2.5"/>
+                <path d="M110 55v14M104.5 62h11" stroke="#48d8ff" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="promo-tag">Starter balance</span>
+            <h3 class="promo-title">1,000 credits, on the house</h3>
+            <p class="promo-text">Every visit starts with cr 1,000 in play money. Spend it on the board, experiment with slips and reset whenever you want a clean slate.</p>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="reset-demo">
+              <svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg> Reset demo wallet
+            </button>
+          </article>
+
+          <article class="promo-card promo--cyan">
+            <div class="promo-art" aria-hidden="true">
+              <svg viewBox="0 0 140 84" fill="none">
+                <rect x="14" y="14" width="112" height="56" rx="14" fill="#0b1428" stroke="#48d8ff" stroke-opacity=".45" stroke-width="2"/>
+                <path d="M26 56l18-18 12 10 20-24" stroke="#48d8ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M64 22h12v12" stroke="#48d8ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="98" y="52" fill="#e6ff7d" font-family="Segoe UI, Arial, sans-serif" font-size="19" font-weight="800" text-anchor="middle">+10%</text>
+              </svg>
+            </div>
+            <span class="promo-tag">Acca boost</span>
+            <h3 class="promo-title">+10% profit on 3+ leg accas</h3>
+            <p class="promo-text">Build an accumulator with three or more legs and the demo adds 10% on top of your profit — automatically, right in the bet slip.</p>
+            <button class="btn btn-lime btn-sm" type="button" data-action="surprise-acca">
+              <svg class="icon" aria-hidden="true"><use href="#i-bolt"></use></svg> Build a 3-leg acca
+            </button>
+          </article>
+
+          <article class="promo-card promo--violet">
+            <div class="promo-art" aria-hidden="true">
+              <svg viewBox="0 0 140 84" fill="none">
+                <rect x="30" y="20" width="62" height="44" rx="10" fill="#131e3a" stroke="#a493ff" stroke-width="2.5" transform="rotate(-8 61 42)"/>
+                <rect x="50" y="22" width="62" height="44" rx="10" fill="#1a294b" stroke="#48d8ff" stroke-width="2.5" transform="rotate(7 81 44)"/>
+                <circle cx="63" cy="41" r="3" fill="#a493ff"/><circle cx="74" cy="43" r="3" fill="#48d8ff"/>
+                <circle cx="85" cy="45" r="3" fill="#d5ff4a"/><circle cx="96" cy="47" r="3" fill="#ff5d7a"/>
+                <path d="M114 16l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#d5ff4a"/>
+                <path d="M24 15l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#48d8ff" opacity=".8"/>
+              </svg>
+            </div>
+            <span class="promo-tag">Random slip</span>
+            <h3 class="promo-title">Can't pick? Roll the dice</h3>
+            <p class="promo-text">Let the demo choose for you. One tap adds a random set of picks across different fixtures so you can try the slip without overthinking it.</p>
+            <button class="btn btn-ghost btn-sm" type="button" data-action="surprise">
+              <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg> Surprise me
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================== HOW IT WORKS ========================= -->
+    <section class="section" id="how-it-works" aria-labelledby="howTitle">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How the demo works</span>
+          <h2 class="section-title" id="howTitle">A real sportsbook flow. Zero real money.</h2>
+          <p class="section-lead">The maths, the interactions and the feel are real — the fixtures, results and credits are all simulated in your browser.</p>
+        </div>
+
+        <ol class="steps-grid">
+          <li class="step-card">
+            <span class="step-num">01</span>
+            <h3 class="step-title">Pick your odds</h3>
+            <p class="step-text">Browse fictional fixtures and tap any price to add it to your bet slip. One pick per match, so a new tap replaces the old one.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">02</span>
+            <h3 class="step-title">Build your slip</h3>
+            <p class="step-text">Keep picks as singles or combine two or more into an accumulator. Three or more legs unlock the +10% acca boost.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">03</span>
+            <h3 class="step-title">Place with demo credits</h3>
+            <p class="step-text">Set a stake of at least cr 10 per bet. The stake leaves your demo balance and the potential return is locked in at the prices you took.</p>
+          </li>
+          <li class="step-card">
+            <span class="step-num">04</span>
+            <h3 class="step-title">Watch it settle</h3>
+            <p class="step-text">About 12 seconds later each leg is decided by a random draw weighted by its odds. Winners credit the return instantly; losers cost only play money.</p>
+          </li>
+        </ol>
+
+        <div class="faq-wrap">
+          <div class="faq-intro">
+            <span class="eyebrow">Good to know</span>
+            <h3 class="section-title">Questions, answered</h3>
+            <p class="section-lead">Everything you might reasonably ask before tapping your first price.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>Is this real gambling?</summary>
+              <div class="faq-a"><p><strong>No.</strong> FinalWhistle is a play-money demo. There is no way to deposit, withdraw or win real money, no real bookmaker behind it, and no real teams or events in the data. Credits are generated by your browser and have no value.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Where do the fixtures and odds come from?</summary>
+              <div class="faq-a"><p>They are hand-written fictional teams and leagues in <strong>assets/js/data.js</strong>. Live scores, clocks and price changes are simulated on a timer while the page is open. Nothing is fetched from a server.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>How are results decided?</summary>
+              <div class="faq-a"><p>Each leg is settled with a random number generator, weighted so a selection priced at decimal odds of <em>o</em> wins with probability around 90% of 1/<em>o</em>. That 10% trim mimics a bookmaker's margin. Accumulators need every leg to win.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Do you store any of my data?</summary>
+              <div class="faq-a"><p>Only in your own browser. Your balance, bet history and stats live in <strong>localStorage</strong> under the key <em>finalwhistle_demo_v1</em>. There are no accounts, cookies, analytics or third-party requests — clearing your browser storage resets everything.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Can I reset and start again?</summary>
+              <div class="faq-a"><p>Yes. Use <strong>Reset demo</strong> in the My bets section or the first promo card. That clears your bets, empties the slip and puts the balance back to cr 1,000.</p></div>
+            </details>
+            <details class="faq-item">
+              <summary>Can I host my own copy?</summary>
+              <div class="faq-a"><p>Absolutely. It is a static site — plain HTML, CSS and JavaScript with no build step. The README explains how to publish it with GitHub Pages in a couple of minutes.</p></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="responsible" id="responsible">
+          <div class="resp-badge" aria-hidden="true">18+</div>
+          <div class="resp-body">
+            <h3 class="resp-title">Play for fun — this is only a demo</h3>
+            <p class="resp-text">Nothing here can hurt your wallet, but real gambling can. If betting stops being fun for you or someone you know, free and confidential help is available. This demo is intended for adults (18+) and is not a gambling operator or a promotion for one.</p>
+            <div class="resp-links">
+              <a href="https://www.begambleaware.org/" target="_blank" rel="noopener noreferrer">BeGambleAware.org</a>
+              <a href="https://www.gamcare.org.uk/" target="_blank" rel="noopener noreferrer">GamCare.org.uk</a>
+              <a href="https://www.gamblersanonymous.org/" target="_blank" rel="noopener noreferrer">GamblersAnonymous.org</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="#top" aria-label="FinalWhistle demo — back to top">
+            <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true"><use href="#i-logo"></use></svg>
+            <span class="brand-name">Final<span>Whistle</span></span>
+            <span class="brand-demo">Demo</span>
+          </a>
+          <p class="footer-about">A play-money sportsbook demo built as an original, static portfolio project. Fictional fixtures, simulated results, zero real-money betting.</p>
+          <p class="footer-about">Plain HTML, CSS and JavaScript — no frameworks, no trackers, no external requests.</p>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Play</h4>
+          <ul class="footer-links">
+            <li><a href="#sports">Odds board</a></li>
+            <li><a href="#my-bets">My bets</a></li>
+            <li><a href="#promotions">Promotions</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Project</h4>
+          <ul class="footer-links">
+            <li><a href="https://github.com/AbelGit33/finalwhistle" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+            <li><a href="https://github.com/AbelGit33/finalwhistle#readme" target="_blank" rel="noopener noreferrer">README &amp; setup</a></li>
+            <li><button type="button" data-action="reset-demo">Reset demo data</button></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-heading">Play it safe</h4>
+          <ul class="footer-links">
+            <li><a href="#responsible">Responsible play</a></li>
+            <li><a href="https://www.begambleaware.org/" target="_blank" rel="noopener noreferrer">BeGambleAware.org</a></li>
+            <li><a href="https://www.gamcare.org.uk/" target="_blank" rel="noopener noreferrer">GamCare.org.uk</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="footer-fine">© 2026 FinalWhistle Demo. A fictional project for learning and portfolio purposes. Not a gambling operator and not affiliated with, endorsed by or connected to any real bookmaker, casino or league. All teams, leagues, scores and odds are invented.</p>
+        <p>18+ · Play money only · No real bets</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile bet slip trigger + overlay -->
+  <button class="mobile-slip-bar" id="mobileSlipBar" type="button" aria-label="Open bet slip">
+    <span class="mb-icon">
+      <svg class="icon" aria-hidden="true"><use href="#i-ticket"></use></svg>
+      <span class="mb-count" id="mbCount">0</span>
+    </span>
+    <span class="mb-text">
+      <strong id="mbTitle">Bet slip</strong>
+      <span id="mbSub">Tap odds to add picks</span>
+    </span>
+    <span class="mb-cta">Open slip</span>
+  </button>
+  <div class="sheet-overlay" id="sheetOverlay" hidden></div>
+
+  <!-- Toast stack -->
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <noscript>
+    <div style="padding:18px;text-align:center;background:#131e3a;color:#f2f6ff;border-top:1px solid rgba(150,175,255,.28)">
+      FinalWhistle is an interactive demo and needs JavaScript enabled. No data leaves your browser.
+    </div>
+  </noscript>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found — FinalWhistle Demo</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#070b16">
+  <!-- GitHub Pages serves this file for any missing path. Pin asset URLs to the project root when hosted under /finalwhistle/. -->
+  <script>
+    (function () {
+      var marker = "/finalwhistle/";
+      var i = location.pathname.indexOf(marker);
+      var base = document.createElement("base");
+      base.href = i !== -1 ? location.pathname.slice(0, i + marker.length) : "./";
+      document.head.appendChild(base);
+    })();
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <main class="error-page">
+    <div class="error-card">
+      <a class="brand" href="./" aria-label="FinalWhistle demo — home">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <defs>
+            <linearGradient id="err-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#1b2c55"/><stop offset="1" stop-color="#0a1124"/>
+            </linearGradient>
+            <linearGradient id="err-flag" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#e6ff7d"/><stop offset="1" stop-color="#b8f000"/>
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="url(#err-bg)"/>
+          <rect x=".75" y=".75" width="38.5" height="38.5" rx="10.25" fill="none" stroke="rgba(160,185,255,.28)" stroke-width="1.5"/>
+          <path d="M13 29V11" stroke="#f2f6ff" stroke-width="3" stroke-linecap="round"/>
+          <path d="M14.5 12.5L29 16.5L14.5 21z" fill="url(#err-flag)"/>
+          <circle cx="26" cy="27" r="4.2" fill="#48d8ff"/>
+          <path d="M23.2 27h5.6M26 24.2c1.4 1.8 1.4 3.8 0 5.6M26 24.2c-1.4 1.8-1.4 3.8 0 5.6" stroke="#062031" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Final<span>Whistle</span></span>
+        <span class="brand-demo">Demo</span>
+      </a>
+
+      <div class="error-code">404</div>
+      <h1 class="error-title">That page is off target.</h1>
+      <p class="error-text">The link you followed does not exist — or it moved. Either way, the odds board is back this way, and the demo credits are still waiting.</p>
+      <a class="btn btn-lime btn-lg" href="./">Back to the odds board</a>
+    </div>
+  </main>
+</body>
+</html>

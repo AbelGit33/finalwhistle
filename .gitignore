@@ -1,0 +1,13 @@
+# dependencies / tooling
+node_modules/
+npm-debug.log*
+
+# editors & OS cruft
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# local preview output
+*.log
